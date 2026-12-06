@@ -10,17 +10,17 @@ ros: none
 upstream_docker: none
 replication_files: CLAUDE.md, Dockerfile, docker/demo/run_demo.jl
 base_image: ubuntu:14.04
-gpu_required: no
+gpu_required: "no"
 data: synthetic (OpenStreetMap.jl simCityGrid 10x10 city) + downloaded MIT Tech Square OSM map from the OSM API (0.9 MB, at build time)
 demo: simulate routes in street networks, generate iSAM pose graphs for full vs reduced anchor (loop-closure location) sets, solve with iSAM 1.7, report trajectory RMSE and error ratios vs the full map
 run_command: docker build --progress=plain -t osrr/tedsteiner__posegraphsimulation.jl:demo . && docker run --rm --name osrr_psg osrr/tedsteiner__posegraphsimulation.jl:demo
 result: partial
-result_detail: 2 maps x 5 trials x 4 anchor sets = 40 iSAM graphs solved; mean RMSE grid none/rand25/rand50/full = 56.6/25.2/20.4/11.3 m, Tech Square 11.4/5.1/3.6/3.6 m; RESULT: PASS
+result_detail: "2 maps x 5 trials x 4 anchor sets = 40 iSAM graphs solved; mean RMSE grid none/rand25/rand50/full = 56.6/25.2/20.4/11.3 m, Tech Square 11.4/5.1/3.6/3.6 m; RESULT: PASS"
 fixes: Julia 0.3.12 binary + archived METADATA.jl (git:// -> https rewrite) with pinned OpenStreetMap 0.8.2/Graphs 0.6.0/Geodesy 0.0.1/Winston 0.11.13; keep apt lists + install gettext/libcairo2-dev/libpango1.0-dev so Cairo.jl BinDeps uses system libs; WINSTON_OUTPUT=none (Tk needs $DISPLAY); build iSAM 1.7 from source; upstream isam() wrapper passes "-W file" as one argv entry -> call iSAM directly; OpenStreetMap.jl test map tech_square.osm Dropbox link dead -> re-fetch same bbox from OSM API
 image_size: 821 MB
 build_minutes: 10
 work_minutes: 45
-date: 2026-12-06
+date: "2026-12-06"
 ---
 
 ## Summary
