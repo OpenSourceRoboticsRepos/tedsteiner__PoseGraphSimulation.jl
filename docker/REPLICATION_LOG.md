@@ -80,7 +80,8 @@ The qualitative behaviour the paper relies on is visible: removing loop-closure 
 ## How to reproduce
 
 ```
-cd /data/ecervera/OSRR/ICRA/2015/repos/tedsteiner__PoseGraphSimulation.jl
+git clone -b osrr-replication https://github.com/OpenSourceRoboticsRepos/tedsteiner__PoseGraphSimulation.jl.git
+cd tedsteiner__PoseGraphSimulation.jl
 docker build --progress=plain -t osrr/tedsteiner__posegraphsimulation.jl:demo .
 docker run --rm --name osrr_psg osrr/tedsteiner__posegraphsimulation.jl:demo
 # keep the iSAM graph / truth / result files:
